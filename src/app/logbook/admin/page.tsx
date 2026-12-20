@@ -29,7 +29,7 @@ const DONE: Record<string, string> = {
 // "from the phone link" is the Approve button in the ntfy, Telegram or email message;
 // "on this page" is the password-protected moderation page.
 function moderatedHow(e: LogbookEntry) {
-  const how = e.moderatedBy === "link" ? "from the phone link" : e.moderatedBy === "admin" ? "on this page" : "(before this was recorded)";
+  const how = e.moderatedBy === "link" ? "from the phone link" : e.moderatedBy === "admin" ? "on this page" : e.moderatedBy === "app" ? "from Osama's app" : "(before this was recorded)";
   // The phone link needs no passcode, so where it was tapped is worth seeing.
   return e.moderatedFrom ? `${how}, ${e.moderatedFrom}` : how;
 }

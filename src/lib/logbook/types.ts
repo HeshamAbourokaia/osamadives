@@ -47,7 +47,7 @@ export const COURSES = [
 ] as const;
 export type Course = (typeof COURSES)[number];
 
-export type ModeratedBy = "link" | "admin" | "";
+export type ModeratedBy = "link" | "admin" | "app" | "";
 
 /**
  * Students often did several courses with Osama over a week, and several sites in a

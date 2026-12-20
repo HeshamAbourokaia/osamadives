@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/hello/">
+<title>Osama Dives</title>
+<meta name="description" content="Osama, PADI Master Scuba Diver Trainer in Dahab. Instruction is arranged through CDWS-registered dive centres.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#03111c">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="كارتي">
+<link rel="preload" as="image" href="media/portrait.webp">
+<link rel="stylesheet" href="card.css">
+<style>:root{--bg:#03111c;--gold:#f5d28a}</style>
+</head>
+<body>
+<video id="room" playsinline muted hidden></video>
+<canvas id="holo" aria-hidden="true"></canvas>
+
+<header>
+  <p class="role">PADI Master Scuba Diver Trainer, Dahab</p>
+  <h1>Osama Dives</h1>
+</header>
+
+<nav class="links" aria-label="My links">
+  <a href="https://instagram.com/osama_mohamed_hassan" aria-label="Instagram"><svg viewBox="0 0 24 24" class="line"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg></a>
+  <a href="https://www.facebook.com/osamadives" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.6 21v-8h2.700l.4-3.100h-3.100V8c0-.9.3-1.500 1.600-1.500h1.600V3.700c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.400-4 4.100v2.200H7.700V13h2.700v8h3.200Z"/></svg></a>
+  <a href="https://www.osamadives.com" aria-label="My website"><svg viewBox="0 0 24 24" class="line"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.8 5.6 3.8 9s-1.2 6.5-3.8 9c-2.6-2.5-3.8-5.6-3.8-9S9.4 5.5 12 3Z"/></svg></a>
+  <a href="tel:+201090208050" aria-label="Call me"><svg viewBox="0 0 24 24" class="line"><path d="M21 16.6v2.7a1.8 1.8 0 0 1-2 1.8 17.8 17.8 0 0 1-7.8-2.8 17.5 17.5 0 0 1-5.4-5.4A17.8 17.8 0 0 1 3 5a1.8 1.8 0 0 1 1.8-2h2.7a1.8 1.8 0 0 1 1.8 1.5c.1.9.3 1.7.6 2.5a1.8 1.8 0 0 1-.4 1.9L8.4 10a14.4 14.4 0 0 0 5.4 5.4l1.1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.3 1.6.5 2.5.6a1.8 1.8 0 0 1 1.7 2.1Z"/></svg></a>
+  <a href="contact.vcf" aria-label="Save my contact"><svg viewBox="0 0 24 24" class="line"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.4-3.800 3-6 6.5-6 1.200 0 2.300.3 3.200.7M18 14v6M15 17h6"/></svg></a>
+  <a href="https://www.osamadives.com/review" aria-label="Write me a review"><svg viewBox="0 0 24 24" class="line"><path d="m12 3.800 2.500 5.200 5.700.8-4.100 4 1 5.700-5.100-2.700-5.100 2.700 1-5.700-4.100-4 5.700-.8L12 3.800Z"/></svg></a>
+</nav>
+
+<button id="hear" class="pill" type="button" hidden>Tap to hear me</button>
+<p id="say" role="status" aria-live="polite"></p>
+
+<div id="size" hidden><label for="sizer">Size</label><input id="sizer" type="range" min="0.35" max="1.8" step="0.01" value="1" aria-label="Hologram size"></div>
+
+<footer>
+  <div id="questions" hidden></div>
+  <a id="save" class="btn gold" href="https://wa.me/201090208050">Message me on WhatsApp</a>
+  <a id="extra" class="btn" href="https://www.osamadives.com/review?utm_source=card#sign">Write me a review</a>
+  <div class="row main">
+    <button id="ask" class="btn" type="button" aria-expanded="false">Ask me</button>
+    <button id="place" class="btn" type="button">In your room</button>
+    <button id="share" class="btn" type="button">Share</button>
+  </div>
+  <div class="row placing" hidden>
+    <button id="lock" class="btn" type="button">Lock me here</button>
+    <button id="exit" class="btn" type="button">Camera off</button>
+  </div>
+</footer>
+
+<button id="tint" type="button" aria-label="Change the light colour"></button>
+
+<dialog id="qr">
+  <h2>Scan to open my card</h2>
+  <img src="qr.svg" width="260" height="260" alt="QR code for my card">
+  <div class="row"><button id="send" class="btn" type="button">Send the link</button><button id="shut" class="btn" type="button">Close</button></div>
+</dialog>
+
+<dialog id="add">
+  <img src="icon-192.png" width="72" height="72" alt="">
+  <h2 id="addh"></h2>
+  <p id="addp"></p>
+  <button id="addgo" class="btn gold" type="button"></button>
+  <button id="addno" class="btn" type="button"></button>
+</dialog>
+
+<noscript><img class="still" src="photo.jpg" alt="Osama Dives"></noscript>
+<script type="application/json" id="card">{"id": "osama", "name": "Osama Dives", "link": "https://www.osamadives.com/hello", "tints": ["110 214 255", "126 240 206", "245 210 138"], "pose": {"lift": 0.13, "tall": 0.84, "float": true}, "bubbles": true, "answers": [{"id": "new", "q": "I have never dived", "a": "Most people I take into the water have never breathed underwater before. We start shallow and sheltered, at the Lighthouse. Nobody goes anywhere until they are ready."}, {"id": "where", "q": "Where do you dive?", "a": "The Lighthouse, Eel Garden, Three Pools, the Canyon and the Blue Hole. Which one depends on you and on the sea that day.", "go": ["See the dive sites", "https://www.osamadives.com/dive-sites"]}, {"id": "lang", "q": "English or Arabic?", "a": "Both. Arabic is my first language and I teach in English every day. Under water it is hand signals either way."}, {"id": "how", "q": "How does it work?", "a": "Message me with what you would like to do and roughly when. A CDWS-registered centre arranges the dive. I am the instructor in the water with you.", "glow": true}], "room": false, "qr": ["0000000000000000000000000000000000000", "0000000000000000000000000000000000000", "0000000000000000000000000000000000000", "0000000000000000000000000000000000000", "0000111111101111100110101011111110000", "0000100000101100100011010010000010000", "0000101110101101000110100010111010000", "0000101110100101000011000010111010000", "0000101110101101001111110010111010000", "0000100000100100000110101010000010000", "0000111111101010101010101011111110000", "0000000000000111110110010000000000000", "0000100111111001110001010100101110000", "0000111101011100010011110001101100000", "0000010111111001110110001011001000000", "0000100010001101010011011100010010000", "0000011101101001110110010011000010000", "0000101101000110011011100110111110000", "0000001001110100010010011111001010000", "0000011100001100100100001101101010000", "0000000010100010001000111000010000000", "0000111110011010011010111000101100000", "0000110101100010100100011110010010000", "0000110100011111001110010101111000000", "0000111011100101011011011111111100000", "0000000000001100001101101000110000000", "0000111111101001001101111010110000000", "0000100000101110101001111000100010000", "0000101110101100111010011111110110000", "0000101110101000010110101101000010000", "0000101110100010111110010101101110000", "0000100000100110000000000101011010000", "0000111111101111000000011000110000000", "0000000000000000000000000000000000000", "0000000000000000000000000000000000000", "0000000000000000000000000000000000000", "0000000000000000000000000000000000000"], "app": {"dir": "rtl", "title": "حط الكارت بتاعك على الشاشة", "line": "دوسة واحدة بس. بعدها افتحه من الشاشة ودوس Share، والناس يعملوا سكان للكود.", "button": "ضيفه على الشاشة", "later": "بعدين", "close": "اقفل", "done": "تمام، الكارت بقى على الشاشة. افتحه ودوس Share عشان يطلع الكود.", "ios": "دوس على زرار المشاركة تحت في Safari، وبعدين Add to Home Screen.", "menu": "افتح قايمة المتصفح (⋮ أو ≡)، وبعدين دوس Add to Home screen."}, "sw": "/sw.js"}</script>
+<script src="holo.js" defer></script>
+</body>
+</html>

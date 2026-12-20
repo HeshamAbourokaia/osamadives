@@ -9,6 +9,9 @@ const nextConfig = {
       { source: "/admin", destination: "/logbook/admin" },
       // A single review's own page, so a printed or shared link never says /logbook either.
       { source: "/review/:id", destination: "/logbook/:id" },
+      // Osama's hologram business card: a ready-made page in public/hello, built by the
+      // hologram-card project. Its files load from /hello/ (the page carries <base href="/hello/">).
+      { source: "/hello", destination: "/hello/index.html" },
     ];
   },
   images: {

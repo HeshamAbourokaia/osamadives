@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { usePathname } from "next/navigation";
 import { qrPath } from "./qr-svg";
 import ShareButton from "./ShareButton";
 
@@ -18,15 +17,17 @@ const SPREAD = 44;   // pixels the taps may wander, one thumb's width
  */
 const BUSY = 'a, button, input, textarea, select, label, summary, video, [role="button"], [contenteditable="true"], .viewer, .siderail, .siderail__scrim, .tapqr';
 
+/** Where the code sends people: Osama's hologram business card (public/hello), which has
+ *  his WhatsApp, Ask me, Share and a "Write me a review" button. Hesham's choice, 20 Dec 2026. */
+const CARD = "/hello";
+
 /**
- * Osama holds the phone out, taps the screen three times, and the code for the page
- * he is on fills the screen for the person in front of him to scan. It is his own
- * shortcut, not a button anyone has to find: the same code lives in the foot and in
- * the drawer for everyone else. The scan is counted under "tap", so the logbook shows
+ * Osama holds the phone out, taps the screen three times, and the code for his business
+ * card fills the screen for the person in front of him to scan. It is his own shortcut,
+ * not a button anyone has to find. The scan is counted under "tap", so the logbook shows
  * how often he actually hands the phone over.
  */
 export default function TripleTapQR() {
-  const path = usePathname() || "/";
   const [open, setOpen] = useState(false);
   const taps = useRef<{ t: number; x: number; y: number }[]>([]);
   const closer = useRef<HTMLButtonElement>(null);
@@ -67,12 +68,12 @@ export default function TripleTapQR() {
   }, [open, close]);
 
   if (!open) return null;
-  const url = `${SITE}/qr?s=tap&to=${path}`;
+  const url = `${SITE}/qr?s=tap&to=${CARD}`;
   const { size, d } = qrPath(url);
-  const plain = `${SITE}${path === "/" ? "" : path}`;
+  const plain = `${SITE}${CARD}`;
 
   return createPortal(
-    <div className="tapqr" role="dialog" aria-modal="true" aria-label="Code for this page" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
+    <div className="tapqr" role="dialog" aria-modal="true" aria-label="Code for my card" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
       <div className="tapqr__card">
         <p className="tapqr__kicker">Point a camera here</p>
         <div className="tapqr__code">
